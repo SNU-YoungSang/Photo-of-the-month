@@ -1,10 +1,324 @@
 {
-  "generated": "2026-09-07T22:43:07+09:00",
+  "generated": "2026-10-07T22:04:41+09:00",
   "voting": {
-    "month": "2026-08",
-    "deadline": "2026-09-14T23:59+09:00"
+    "month": "2026-09",
+    "deadline": "2026-10-14T23:59+09:00"
   },
   "months": [
+    {
+      "id": "2026-09",
+      "year": 2026,
+      "month": 9,
+      "categories": [
+        {
+          "key": "film",
+          "label": "필름",
+          "photos": [
+            {
+              "id": "film-708244",
+              "title": "1+1",
+              "src": "photos/2026-09/film-708244.jpg",
+              "thumb": "photos/2026-09/thumbs/film-708244.jpg",
+              "w": 2200,
+              "h": 1459
+            },
+            {
+              "id": "film-74667f",
+              "title": "Sailing",
+              "src": "photos/2026-09/film-74667f.jpg",
+              "thumb": "photos/2026-09/thumbs/film-74667f.jpg",
+              "w": 1359,
+              "h": 2200
+            },
+            {
+              "id": "film-5f0e1c",
+              "title": "거울",
+              "src": "photos/2026-09/film-5f0e1c.jpg",
+              "thumb": "photos/2026-09/thumbs/film-5f0e1c.jpg",
+              "w": 2200,
+              "h": 2200
+            },
+            {
+              "id": "film-7e54d4",
+              "title": "공중전화",
+              "src": "photos/2026-09/film-7e54d4.jpg",
+              "thumb": "photos/2026-09/thumbs/film-7e54d4.jpg",
+              "w": 2200,
+              "h": 1492
+            },
+            {
+              "id": "film-a85506",
+              "title": "송하영",
+              "src": "photos/2026-09/film-a85506.jpg",
+              "thumb": "photos/2026-09/thumbs/film-a85506.jpg",
+              "w": 2200,
+              "h": 1380
+            },
+            {
+              "id": "film-88fb80",
+              "title": "연못",
+              "src": "photos/2026-09/film-88fb80.jpg",
+              "thumb": "photos/2026-09/thumbs/film-88fb80.jpg",
+              "w": 2200,
+              "h": 1795
+            },
+            {
+              "id": "film-f0288f",
+              "title": "이음",
+              "src": "photos/2026-09/film-f0288f.jpg",
+              "thumb": "photos/2026-09/thumbs/film-f0288f.jpg",
+              "w": 1459,
+              "h": 2200
+            },
+            {
+              "id": "film-7a5dbd",
+              "title": "자하",
+              "src": "photos/2026-09/film-7a5dbd.jpg",
+              "thumb": "photos/2026-09/thumbs/film-7a5dbd.jpg",
+              "w": 2200,
+              "h": 1459
+            }
+          ]
+        },
+        {
+          "key": "digital",
+          "label": "디지털",
+          "photos": [
+            {
+              "id": "digital-ff3a61",
+              "title": "confetti",
+              "src": "photos/2026-09/digital-ff3a61.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-ff3a61.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-ed8370",
+              "title": "Trickles",
+              "src": "photos/2026-09/digital-ed8370.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-ed8370.jpg",
+              "w": 1467,
+              "h": 2200
+            },
+            {
+              "id": "digital-aaaeef",
+              "title": "검은 나무",
+              "src": "photos/2026-09/digital-aaaeef.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-aaaeef.jpg",
+              "w": 1776,
+              "h": 1184
+            },
+            {
+              "id": "digital-85cbb4",
+              "title": "그해우리는",
+              "src": "photos/2026-09/digital-85cbb4.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-85cbb4.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "digital-694bb8",
+              "title": "낮달",
+              "src": "photos/2026-09/digital-694bb8.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-694bb8.jpg",
+              "w": 1466,
+              "h": 2200
+            },
+            {
+              "id": "digital-6c3ec3",
+              "title": "노을빛",
+              "src": "photos/2026-09/digital-6c3ec3.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-6c3ec3.jpg",
+              "w": 1467,
+              "h": 2200
+            },
+            {
+              "id": "digital-4254d7",
+              "title": "동거",
+              "src": "photos/2026-09/digital-4254d7.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-4254d7.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "digital-6041ed",
+              "title": "무엇을 그리 그리워하고 계신가요",
+              "src": "photos/2026-09/digital-6041ed.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-6041ed.jpg",
+              "w": 2200,
+              "h": 1490
+            },
+            {
+              "id": "digital-82b9d5",
+              "title": "물든 창문 틈새 스며든",
+              "src": "photos/2026-09/digital-82b9d5.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-82b9d5.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-c7128b",
+              "title": "반영",
+              "src": "photos/2026-09/digital-c7128b.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-c7128b.jpg",
+              "w": 2200,
+              "h": 1327
+            },
+            {
+              "id": "digital-914662",
+              "title": "붕괴",
+              "src": "photos/2026-09/digital-914662.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-914662.jpg",
+              "w": 1305,
+              "h": 916
+            },
+            {
+              "id": "digital-4d40ab",
+              "title": "새로운 마음으로",
+              "src": "photos/2026-09/digital-4d40ab.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-4d40ab.jpg",
+              "w": 2200,
+              "h": 1238
+            },
+            {
+              "id": "digital-225720",
+              "title": "수렴 or 발산?",
+              "src": "photos/2026-09/digital-225720.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-225720.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-257040",
+              "title": "퇴근! 빨리 집 가고 싶다..",
+              "src": "photos/2026-09/digital-257040.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-257040.jpg",
+              "w": 1621,
+              "h": 2200
+            },
+            {
+              "id": "digital-4b0daa",
+              "title": "피어나는 빛",
+              "src": "photos/2026-09/digital-4b0daa.jpg",
+              "thumb": "photos/2026-09/thumbs/digital-4b0daa.jpg",
+              "w": 1257,
+              "h": 2200
+            }
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "폰카",
+          "photos": [
+            {
+              "id": "phone-913b62",
+              "title": "9월은 독서의 달",
+              "src": "photos/2026-09/phone-913b62.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-913b62.jpg",
+              "w": 2200,
+              "h": 1669
+            },
+            {
+              "id": "phone-38e1b5",
+              "title": "Toward",
+              "src": "photos/2026-09/phone-38e1b5.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-38e1b5.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-324059",
+              "title": "그리워질 초록빛",
+              "src": "photos/2026-09/phone-324059.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-324059.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "phone-b86d52",
+              "title": "마을",
+              "src": "photos/2026-09/phone-b86d52.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-b86d52.jpg",
+              "w": 1239,
+              "h": 2200
+            },
+            {
+              "id": "phone-a6f852",
+              "title": "밤",
+              "src": "photos/2026-09/phone-a6f852.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-a6f852.jpg",
+              "w": 1466,
+              "h": 2200
+            },
+            {
+              "id": "phone-62b16a",
+              "title": "불안감",
+              "src": "photos/2026-09/phone-62b16a.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-62b16a.jpg",
+              "w": 2200,
+              "h": 2200
+            },
+            {
+              "id": "phone-e06e66",
+              "title": "빛",
+              "src": "photos/2026-09/phone-e06e66.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-e06e66.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-5ff55f",
+              "title": "사이",
+              "src": "photos/2026-09/phone-5ff55f.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-5ff55f.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-9c8585",
+              "title": "서울",
+              "src": "photos/2026-09/phone-9c8585.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-9c8585.jpg",
+              "w": 2200,
+              "h": 1237
+            },
+            {
+              "id": "phone-3b8356",
+              "title": "서울의 기억",
+              "src": "photos/2026-09/phone-3b8356.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-3b8356.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-0377a5",
+              "title": "여름의 폐막을 기다리며",
+              "src": "photos/2026-09/phone-0377a5.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-0377a5.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-394ac5",
+              "title": "퇴근길",
+              "src": "photos/2026-09/phone-394ac5.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-394ac5.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-43f5c9",
+              "title": "해와달",
+              "src": "photos/2026-09/phone-43f5c9.jpg",
+              "thumb": "photos/2026-09/thumbs/phone-43f5c9.jpg",
+              "w": 1239,
+              "h": 2200
+            }
+          ]
+        }
+      ],
+      "count": 36
+    },
     {
       "id": "2026-08",
       "year": 2026,
