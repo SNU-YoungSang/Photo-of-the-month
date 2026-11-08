@@ -69,6 +69,11 @@ THUMB_Q = 80
 SHARPEN = True       # 축소 뒤 가볍게 선명하게
 FORCE = False        # 설정이 바뀌면 전체를 다시 굽는다
 
+# 제목을 바로잡아 원본 파일명을 바꾸더라도, 진행 중인 투표의 사진 ID는 유지한다.
+ID_OVERRIDES = {
+    ("2026-10", "film-7f3caf"): "film-97eeb2",
+}
+
 SRGB = ImageCms.createProfile("sRGB")
 
 # 폴더 이름 → (내부 키, 화면 표시 이름). 한글/영어 둘 다 인식
@@ -193,8 +198,10 @@ def build_month(month_id, hide_by=False):
             title, photographer, award = parse_filename(src.stem)
             # 파일 이름에서 고정 번호를 뽑는다. 나중에 사진을 추가해도
             # 기존 사진의 번호가 밀리지 않아 이미 받은 표가 어긋나지 않는다.
-            tag = hashlib.sha1(norm(src.name).encode("utf-8")).hexdigest()[:6]
-            pid = f"{key}-{tag}"
+            pid = ID_OVERRIDES.get((month_id, f"{key}-" + hashlib.sha1(norm(src.name).encode("utf-8")).hexdigest()[:6]))
+            if not pid:
+                tag = hashlib.sha1(norm(src.name).encode("utf-8")).hexdigest()[:6]
+                pid = f"{key}-{tag}"
             big = OUT_DIR / month_id / f"{pid}.jpg"
             small = OUT_DIR / month_id / "thumbs" / f"{pid}.jpg"
 
