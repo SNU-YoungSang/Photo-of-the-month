@@ -1,10 +1,212 @@
 {
-  "generated": "2026-10-07T22:12:47+09:00",
+  "generated": "2026-11-08T22:40:33+09:00",
   "voting": {
-    "month": "2026-09",
-    "deadline": "2026-10-14T23:59+09:00"
+    "month": "2026-10",
+    "deadline": "2026-11-15T23:59+09:00"
   },
   "months": [
+    {
+      "id": "2026-10",
+      "year": 2026,
+      "month": 10,
+      "categories": [
+        {
+          "key": "film",
+          "label": "필름",
+          "photos": [
+            {
+              "id": "film-97eeb2",
+              "title": "끝내 멀어지는 시간의 뒷모습을 나는 몰랐으면 …",
+              "src": "photos/2026-10/film-97eeb2.jpg",
+              "thumb": "photos/2026-10/thumbs/film-97eeb2.jpg",
+              "w": 2200,
+              "h": 1324
+            },
+            {
+              "id": "film-0894bd",
+              "title": "라디오",
+              "src": "photos/2026-10/film-0894bd.jpg",
+              "thumb": "photos/2026-10/thumbs/film-0894bd.jpg",
+              "w": 2200,
+              "h": 1325
+            },
+            {
+              "id": "film-ccb714",
+              "title": "영映",
+              "src": "photos/2026-10/film-ccb714.jpg",
+              "thumb": "photos/2026-10/thumbs/film-ccb714.jpg",
+              "w": 2200,
+              "h": 1353
+            },
+            {
+              "id": "film-461f84",
+              "title": "영업이 끝난 후",
+              "src": "photos/2026-10/film-461f84.jpg",
+              "thumb": "photos/2026-10/thumbs/film-461f84.jpg",
+              "w": 2200,
+              "h": 1366
+            },
+            {
+              "id": "film-c047c4",
+              "title": "오솔길",
+              "src": "photos/2026-10/film-c047c4.jpg",
+              "thumb": "photos/2026-10/thumbs/film-c047c4.jpg",
+              "w": 1604,
+              "h": 787
+            },
+            {
+              "id": "film-df2f4c",
+              "title": "입동",
+              "src": "photos/2026-10/film-df2f4c.jpg",
+              "thumb": "photos/2026-10/thumbs/film-df2f4c.jpg",
+              "w": 975,
+              "h": 1614
+            },
+            {
+              "id": "film-fdc226",
+              "title": "자라나는 새싹의 계절",
+              "src": "photos/2026-10/film-fdc226.jpg",
+              "thumb": "photos/2026-10/thumbs/film-fdc226.jpg",
+              "w": 2200,
+              "h": 1319
+            },
+            {
+              "id": "film-a74457",
+              "title": "접힌 공간",
+              "src": "photos/2026-10/film-a74457.jpg",
+              "thumb": "photos/2026-10/thumbs/film-a74457.jpg",
+              "w": 1741,
+              "h": 1741
+            }
+          ]
+        },
+        {
+          "key": "digital",
+          "label": "디지털",
+          "photos": [
+            {
+              "id": "digital-b21a37",
+              "title": "녹차밭",
+              "src": "photos/2026-10/digital-b21a37.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-b21a37.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-dc52af",
+              "title": "별먼지 사이로",
+              "src": "photos/2026-10/digital-dc52af.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-dc52af.jpg",
+              "w": 1467,
+              "h": 2200
+            },
+            {
+              "id": "digital-f894c7",
+              "title": "비상",
+              "src": "photos/2026-10/digital-f894c7.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-f894c7.jpg",
+              "w": 1467,
+              "h": 2200
+            },
+            {
+              "id": "digital-86df51",
+              "title": "빛은 어두울 때 더 잘 보인다",
+              "src": "photos/2026-10/digital-86df51.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-86df51.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-618d00",
+              "title": "우주꽃",
+              "src": "photos/2026-10/digital-618d00.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-618d00.jpg",
+              "w": 2200,
+              "h": 1402
+            },
+            {
+              "id": "digital-f5aae6",
+              "title": "은하",
+              "src": "photos/2026-10/digital-f5aae6.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-f5aae6.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-199890",
+              "title": "잔향",
+              "src": "photos/2026-10/digital-199890.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-199890.jpg",
+              "w": 2200,
+              "h": 1437
+            },
+            {
+              "id": "digital-c93bf8",
+              "title": "하굣길의 색채",
+              "src": "photos/2026-10/digital-c93bf8.jpg",
+              "thumb": "photos/2026-10/thumbs/digital-c93bf8.jpg",
+              "w": 1760,
+              "h": 2200
+            }
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "폰카",
+          "photos": [
+            {
+              "id": "phone-840266",
+              "title": "가을",
+              "src": "photos/2026-10/phone-840266.jpg",
+              "thumb": "photos/2026-10/thumbs/phone-840266.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-d711f9",
+              "title": "관악산",
+              "src": "photos/2026-10/phone-d711f9.jpg",
+              "thumb": "photos/2026-10/thumbs/phone-d711f9.jpg",
+              "w": 2200,
+              "h": 1650
+            },
+            {
+              "id": "phone-7056c5",
+              "title": "분(산)란",
+              "src": "photos/2026-10/phone-7056c5.jpg",
+              "thumb": "photos/2026-10/thumbs/phone-7056c5.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-a55ad3",
+              "title": "어이! 말자씨, 27년이나 기다렸잖소",
+              "src": "photos/2026-10/phone-a55ad3.jpg",
+              "thumb": "photos/2026-10/thumbs/phone-a55ad3.jpg",
+              "w": 1013,
+              "h": 2200
+            },
+            {
+              "id": "phone-43e789",
+              "title": "조심스러운 손짓",
+              "src": "photos/2026-10/phone-43e789.jpg",
+              "thumb": "photos/2026-10/thumbs/phone-43e789.jpg",
+              "w": 1649,
+              "h": 2200
+            },
+            {
+              "id": "phone-271417",
+              "title": "카메라의 효능",
+              "src": "photos/2026-10/phone-271417.jpg",
+              "thumb": "photos/2026-10/thumbs/phone-271417.jpg",
+              "w": 1650,
+              "h": 2200
+            }
+          ]
+        }
+      ],
+      "count": 22
+    },
     {
       "id": "2026-09",
       "year": 2026,
