@@ -1,10 +1,508 @@
 {
-  "generated": "2026-11-08T22:50:28+09:00",
+  "generated": "2026-12-08T00:26:04+09:00",
   "voting": {
-    "month": "2026-10",
-    "deadline": "2026-11-15T23:59+09:00"
+    "month": "2026-11",
+    "deadline": "2026-12-15T23:59+09:00"
   },
   "months": [
+    {
+      "id": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "categories": [
+        {
+          "key": "film",
+          "label": "필름",
+          "photos": [
+            {
+              "id": "film-46f802",
+              "title": "BANK",
+              "src": "photos/2026-11/film-46f802.jpg",
+              "thumb": "photos/2026-11/thumbs/film-46f802.jpg",
+              "w": 2200,
+              "h": 1459
+            },
+            {
+              "id": "film-82abb5",
+              "title": "New dreamS",
+              "src": "photos/2026-11/film-82abb5.jpg",
+              "thumb": "photos/2026-11/thumbs/film-82abb5.jpg",
+              "w": 1459,
+              "h": 2200
+            },
+            {
+              "id": "film-b76fa8",
+              "title": "Untitled",
+              "src": "photos/2026-11/film-b76fa8.jpg",
+              "thumb": "photos/2026-11/thumbs/film-b76fa8.jpg",
+              "w": 2200,
+              "h": 2200
+            },
+            {
+              "id": "film-86c4ec",
+              "title": "고요한 창문",
+              "src": "photos/2026-11/film-86c4ec.jpg",
+              "thumb": "photos/2026-11/thumbs/film-86c4ec.jpg",
+              "w": 1850,
+              "h": 1137
+            },
+            {
+              "id": "film-0c2818",
+              "title": "너, 그리고 나",
+              "src": "photos/2026-11/film-0c2818.jpg",
+              "thumb": "photos/2026-11/thumbs/film-0c2818.jpg",
+              "w": 2200,
+              "h": 1459
+            },
+            {
+              "id": "film-5d696e",
+              "title": "눈부심",
+              "src": "photos/2026-11/film-5d696e.jpg",
+              "thumb": "photos/2026-11/thumbs/film-5d696e.jpg",
+              "w": 2200,
+              "h": 1393
+            },
+            {
+              "id": "film-dab4b6",
+              "title": "늦가을",
+              "src": "photos/2026-11/film-dab4b6.jpg",
+              "thumb": "photos/2026-11/thumbs/film-dab4b6.jpg",
+              "w": 2200,
+              "h": 1395
+            },
+            {
+              "id": "film-833955",
+              "title": "바람",
+              "src": "photos/2026-11/film-833955.jpg",
+              "thumb": "photos/2026-11/thumbs/film-833955.jpg",
+              "w": 1552,
+              "h": 2200
+            },
+            {
+              "id": "film-4b3fff",
+              "title": "박제범",
+              "src": "photos/2026-11/film-4b3fff.jpg",
+              "thumb": "photos/2026-11/thumbs/film-4b3fff.jpg",
+              "w": 2200,
+              "h": 1350
+            },
+            {
+              "id": "film-772e0a",
+              "title": "빛, 비, 밤, 버스",
+              "src": "photos/2026-11/film-772e0a.jpg",
+              "thumb": "photos/2026-11/thumbs/film-772e0a.jpg",
+              "w": 2200,
+              "h": 2167
+            },
+            {
+              "id": "film-9bd394",
+              "title": "빛의 다리",
+              "src": "photos/2026-11/film-9bd394.jpg",
+              "thumb": "photos/2026-11/thumbs/film-9bd394.jpg",
+              "w": 2200,
+              "h": 2200
+            },
+            {
+              "id": "film-019d8a",
+              "title": "억압",
+              "src": "photos/2026-11/film-019d8a.jpg",
+              "thumb": "photos/2026-11/thumbs/film-019d8a.jpg",
+              "w": 2200,
+              "h": 1372
+            },
+            {
+              "id": "film-4dbf76",
+              "title": "엇갈리는 직선도시",
+              "src": "photos/2026-11/film-4dbf76.jpg",
+              "thumb": "photos/2026-11/thumbs/film-4dbf76.jpg",
+              "w": 1687,
+              "h": 1043
+            },
+            {
+              "id": "film-d67569",
+              "title": "와귤와귤",
+              "src": "photos/2026-11/film-d67569.jpg",
+              "thumb": "photos/2026-11/thumbs/film-d67569.jpg",
+              "w": 1458,
+              "h": 2200
+            },
+            {
+              "id": "film-f89768",
+              "title": "이 조명이 비추는건 공간만이 아니라서",
+              "src": "photos/2026-11/film-f89768.jpg",
+              "thumb": "photos/2026-11/thumbs/film-f89768.jpg",
+              "w": 2200,
+              "h": 1115
+            },
+            {
+              "id": "film-adf9f0",
+              "title": "작은 것들이 쌓여서",
+              "src": "photos/2026-11/film-adf9f0.jpg",
+              "thumb": "photos/2026-11/thumbs/film-adf9f0.jpg",
+              "w": 1512,
+              "h": 1003
+            },
+            {
+              "id": "film-db82e0",
+              "title": "정상영업합니다",
+              "src": "photos/2026-11/film-db82e0.jpg",
+              "thumb": "photos/2026-11/thumbs/film-db82e0.jpg",
+              "w": 2200,
+              "h": 1376
+            },
+            {
+              "id": "film-ed1cd2",
+              "title": "좁게 바라보기",
+              "src": "photos/2026-11/film-ed1cd2.jpg",
+              "thumb": "photos/2026-11/thumbs/film-ed1cd2.jpg",
+              "w": 1808,
+              "h": 1067
+            },
+            {
+              "id": "film-a38f3a",
+              "title": "집으로 가는 길",
+              "src": "photos/2026-11/film-a38f3a.jpg",
+              "thumb": "photos/2026-11/thumbs/film-a38f3a.jpg",
+              "w": 2200,
+              "h": 1458
+            },
+            {
+              "id": "film-fd9db4",
+              "title": "천개의 소원",
+              "src": "photos/2026-11/film-fd9db4.jpg",
+              "thumb": "photos/2026-11/thumbs/film-fd9db4.jpg",
+              "w": 1664,
+              "h": 1032
+            }
+          ]
+        },
+        {
+          "key": "digital",
+          "label": "디지털",
+          "photos": [
+            {
+              "id": "digital-04a284",
+              "title": "Golden Blue",
+              "src": "photos/2026-11/digital-04a284.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-04a284.jpg",
+              "w": 2200,
+              "h": 1401
+            },
+            {
+              "id": "digital-bf0c47",
+              "title": "Memento mori²",
+              "src": "photos/2026-11/digital-bf0c47.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-bf0c47.jpg",
+              "w": 1384,
+              "h": 2200
+            },
+            {
+              "id": "digital-278947",
+              "title": "Mercury",
+              "src": "photos/2026-11/digital-278947.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-278947.jpg",
+              "w": 1612,
+              "h": 2200
+            },
+            {
+              "id": "digital-454aa1",
+              "title": "가을 지는 소리",
+              "src": "photos/2026-11/digital-454aa1.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-454aa1.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-9a8b49",
+              "title": "가을의 색깔",
+              "src": "photos/2026-11/digital-9a8b49.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-9a8b49.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "digital-3a3bef",
+              "title": "광원",
+              "src": "photos/2026-11/digital-3a3bef.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-3a3bef.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-80c490",
+              "title": "단청",
+              "src": "photos/2026-11/digital-80c490.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-80c490.jpg",
+              "w": 1467,
+              "h": 2200
+            },
+            {
+              "id": "digital-977845",
+              "title": "돌 그릇에 물 떠놓기",
+              "src": "photos/2026-11/digital-977845.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-977845.jpg",
+              "w": 2200,
+              "h": 2200
+            },
+            {
+              "id": "digital-901c74",
+              "title": "동 틀 무렵",
+              "src": "photos/2026-11/digital-901c74.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-901c74.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-a9a249",
+              "title": "미생未生의 중첩",
+              "src": "photos/2026-11/digital-a9a249.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-a9a249.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "digital-316121",
+              "title": "별 헤는 밤",
+              "src": "photos/2026-11/digital-316121.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-316121.jpg",
+              "w": 2200,
+              "h": 1467
+            },
+            {
+              "id": "digital-13340e",
+              "title": "빛이 자라는 상점",
+              "src": "photos/2026-11/digital-13340e.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-13340e.jpg",
+              "w": 1184,
+              "h": 1776
+            },
+            {
+              "id": "digital-384dcf",
+              "title": "어두운 해, 밝은 달",
+              "src": "photos/2026-11/digital-384dcf.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-384dcf.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "digital-57f376",
+              "title": "오 예쁘다",
+              "src": "photos/2026-11/digital-57f376.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-57f376.jpg",
+              "w": 1649,
+              "h": 2200
+            },
+            {
+              "id": "digital-aa0c09",
+              "title": "은행야행",
+              "src": "photos/2026-11/digital-aa0c09.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-aa0c09.jpg",
+              "w": 1116,
+              "h": 1675
+            },
+            {
+              "id": "digital-03701c",
+              "title": "진리를 향해 겹쳐오는 걸음",
+              "src": "photos/2026-11/digital-03701c.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-03701c.jpg",
+              "w": 1467,
+              "h": 2200
+            },
+            {
+              "id": "digital-32fc61",
+              "title": "탈것",
+              "src": "photos/2026-11/digital-32fc61.jpg",
+              "thumb": "photos/2026-11/thumbs/digital-32fc61.jpg",
+              "w": 2200,
+              "h": 1467
+            }
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "폰카",
+          "photos": [
+            {
+              "id": "phone-826cac",
+              "title": "Blurry Memory",
+              "src": "photos/2026-11/phone-826cac.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-826cac.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-dfa908",
+              "title": "one of one",
+              "src": "photos/2026-11/phone-dfa908.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-dfa908.jpg",
+              "w": 2200,
+              "h": 1650
+            },
+            {
+              "id": "phone-fbb2c7",
+              "title": "冷血",
+              "src": "photos/2026-11/phone-fbb2c7.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-fbb2c7.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-c08e56",
+              "title": "星",
+              "src": "photos/2026-11/phone-c08e56.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-c08e56.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-071a2c",
+              "title": "가끔 고개를 들어 가을을 봐",
+              "src": "photos/2026-11/phone-071a2c.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-071a2c.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-f19895",
+              "title": "갈짓기",
+              "src": "photos/2026-11/phone-f19895.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-f19895.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-7c8af4",
+              "title": "거꾸로 세상",
+              "src": "photos/2026-11/phone-7c8af4.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-7c8af4.jpg",
+              "w": 1027,
+              "h": 1491
+            },
+            {
+              "id": "phone-1d7b0a",
+              "title": "나무열매; 별",
+              "src": "photos/2026-11/phone-1d7b0a.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-1d7b0a.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-d5f9eb",
+              "title": "달은 태양빛을 반사해 밝게 빛납니다",
+              "src": "photos/2026-11/phone-d5f9eb.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-d5f9eb.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-742c3e",
+              "title": "담배",
+              "src": "photos/2026-11/phone-742c3e.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-742c3e.jpg",
+              "w": 1740,
+              "h": 2200
+            },
+            {
+              "id": "phone-26b1fd",
+              "title": "도깨비",
+              "src": "photos/2026-11/phone-26b1fd.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-26b1fd.jpg",
+              "w": 2200,
+              "h": 1650
+            },
+            {
+              "id": "phone-2eac80",
+              "title": "목포 바다",
+              "src": "photos/2026-11/phone-2eac80.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-2eac80.jpg",
+              "w": 1655,
+              "h": 950
+            },
+            {
+              "id": "phone-430bcd",
+              "title": "숨은그림찾기",
+              "src": "photos/2026-11/phone-430bcd.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-430bcd.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-0d3ccf",
+              "title": "어라..",
+              "src": "photos/2026-11/phone-0d3ccf.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-0d3ccf.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-6a5ea4",
+              "title": "연경(淵鏡)",
+              "src": "photos/2026-11/phone-6a5ea4.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-6a5ea4.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-aaa3ce",
+              "title": "일렁일렁",
+              "src": "photos/2026-11/phone-aaa3ce.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-aaa3ce.jpg",
+              "w": 957,
+              "h": 1269
+            },
+            {
+              "id": "phone-d5adbd",
+              "title": "자리이동금지",
+              "src": "photos/2026-11/phone-d5adbd.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-d5adbd.jpg",
+              "w": 2200,
+              "h": 876
+            },
+            {
+              "id": "phone-ab9e30",
+              "title": "저마다의 회상",
+              "src": "photos/2026-11/phone-ab9e30.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-ab9e30.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-f577bb",
+              "title": "점심시간",
+              "src": "photos/2026-11/phone-f577bb.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-f577bb.jpg",
+              "w": 1152,
+              "h": 1523
+            },
+            {
+              "id": "phone-281e08",
+              "title": "참새떼",
+              "src": "photos/2026-11/phone-281e08.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-281e08.jpg",
+              "w": 1650,
+              "h": 2200
+            },
+            {
+              "id": "phone-53cbe9",
+              "title": "하늘의 조명",
+              "src": "photos/2026-11/phone-53cbe9.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-53cbe9.jpg",
+              "w": 1536,
+              "h": 2048
+            },
+            {
+              "id": "phone-55d9e1",
+              "title": "회고",
+              "src": "photos/2026-11/phone-55d9e1.jpg",
+              "thumb": "photos/2026-11/thumbs/phone-55d9e1.jpg",
+              "w": 2200,
+              "h": 1650
+            }
+          ]
+        }
+      ],
+      "count": 59
+    },
     {
       "id": "2026-10",
       "year": 2026,
@@ -20,15 +518,8 @@
               "src": "photos/2026-10/film-97eeb2.jpg",
               "thumb": "photos/2026-10/thumbs/film-97eeb2.jpg",
               "w": 2200,
-              "h": 1324
-            },
-            {
-              "id": "film-0894bd",
-              "title": "라디오",
-              "src": "photos/2026-10/film-0894bd.jpg",
-              "thumb": "photos/2026-10/thumbs/film-0894bd.jpg",
-              "w": 2200,
-              "h": 1325
+              "h": 1324,
+              "award": true
             },
             {
               "id": "film-ccb714",
@@ -37,6 +528,14 @@
               "thumb": "photos/2026-10/thumbs/film-ccb714.jpg",
               "w": 2200,
               "h": 1353
+            },
+            {
+              "id": "film-0894bd",
+              "title": "라디오",
+              "src": "photos/2026-10/film-0894bd.jpg",
+              "thumb": "photos/2026-10/thumbs/film-0894bd.jpg",
+              "w": 2200,
+              "h": 1325
             },
             {
               "id": "film-461f84",
@@ -98,7 +597,8 @@
               "src": "photos/2026-10/digital-dc52af.jpg",
               "thumb": "photos/2026-10/thumbs/digital-dc52af.jpg",
               "w": 1467,
-              "h": 2200
+              "h": 2200,
+              "award": true
             },
             {
               "id": "digital-f894c7",
@@ -176,7 +676,8 @@
               "src": "photos/2026-10/phone-7056c5.jpg",
               "thumb": "photos/2026-10/thumbs/phone-7056c5.jpg",
               "w": 1650,
-              "h": 2200
+              "h": 2200,
+              "award": true
             },
             {
               "id": "phone-a55ad3",
