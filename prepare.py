@@ -22,12 +22,9 @@
   수상_제목.jpg                → 아카이브에서 수상작으로 표시
 
 사용법
-  python3 prepare.py                      # 가장 최근 달을 투표 대상으로, 마감 7일 뒤
-  python3 prepare.py --days 10            # 마감 10일 뒤
-  python3 prepare.py --deadline 2026-09-14
-  python3 prepare.py --month 2026-09      # 투표 대상 달을 직접 지정
-  python3 prepare.py --bake-only          # 수상작 선정 뒤(14~15일경), 사진은 안 건드리고
-                                           # 하루 넘게 지난 수상작만 manifest.json 에 고정
+  python3 prepare.py --month 2026-09
+  python3 prepare.py --month 2026-09 --deadline 2026-09-14
+  python3 prepare.py --bake-only          # 하루 넘게 지난 수상작을 manifest.json에 저장
 """
 
 import argparse
@@ -194,7 +191,7 @@ def build_month(month_id, hide_by=False):
             continue
 
         photos = []
-        for i, src in enumerate(files, start=1):
+        for src in files:
             title, photographer, award = parse_filename(src.stem)
             # 파일 이름에서 고정 번호를 뽑는다. 나중에 사진을 추가해도
             # 기존 사진의 번호가 밀리지 않아 이미 받은 표가 어긋나지 않는다.
@@ -240,11 +237,13 @@ def build_month(month_id, hide_by=False):
         # 왜 못 찾았는지 알려 준다
         if loose:
             why = f"사진 {len(loose)}장이 부문 폴더 밖에 있음 — 필름/디지털/폰카 폴더 안으로 옮기세요"
-        elif dirs:
+        elif not dirs:
+            why = "폴더가 비어 있음"
+        elif dirs.keys().isdisjoint(alias for _, _, aliases in CATEGORIES for alias in aliases):
             names = ", ".join(sorted(norm(p.name) for p in dirs.values()))
             why = f"부문 폴더 이름이 안 맞음 (찾은 폴더: {names}) — 필름/디지털/폰카 중 하나여야 합니다"
         else:
-            why = "폴더가 비어 있음"
+            why = "부문 폴더에 지원되는 사진이 없음"
         return None, 0, why, []
 
     # 지난 실행에서 남은, 지금은 쓰지 않는 파일을 정리한다
@@ -262,6 +261,8 @@ def build_month(month_id, hide_by=False):
     if skipped_heic:
         note = (note + " / " if note else "") + \
             f"HEIC {skipped_heic}장 건너뜀 — pip3 install pillow-heif 후 다시 실행하세요"
+    if loose:
+        note = (note + " / " if note else "") + f"부문 폴더 밖 사진 {len(loose)}장 건너뜀"
 
     y, m = month_id.split("-")
     return {
@@ -343,7 +344,7 @@ def main():
     global DISPLAY_MAX, DISPLAY_Q, SHARPEN, FORCE
 
     ap = argparse.ArgumentParser(description="이달의 사진 준비 스크립트")
-    ap.add_argument("--month", help="투표를 받을 달 (예: 2026-09). 기본값은 가장 최근 달")
+    ap.add_argument("--month", help="투표를 받을 달 (예: 2026-09). 사진 생성 시 필수")
     ap.add_argument("--deadline", help="마감 날짜 (예: 2026-09-14). 그날 23시 59분에 마감")
     ap.add_argument("--days", type=int, default=7, help="오늘부터 며칠 뒤 마감할지 (기본 7)")
     ap.add_argument("--size", type=int, help=f"투표 화면용 긴 변 픽셀 (기본 {DISPLAY_MAX})")
@@ -367,6 +368,9 @@ def main():
         )
         print(f"수상작 {baked}건을 manifest.json 에 고정했습니다.")
         return
+
+    if not args.month:
+        ap.error("사진을 생성할 때는 --month YYYY-MM 으로 투표 대상 달을 지정해 주세요.")
 
     if args.size:
         DISPLAY_MAX = args.size
@@ -392,7 +396,7 @@ def main():
     if not month_ids:
         sys.exit(f"'{SRC_DIR}' 안에 2026-09 형식의 폴더가 없습니다.")
 
-    voting_month = args.month or month_ids[-1]
+    voting_month = args.month
     if voting_month not in month_ids:
         sys.exit(f"'{voting_month}' 폴더를 찾을 수 없습니다. 있는 달: {', '.join(month_ids)}")
 
@@ -402,25 +406,31 @@ def main():
         d = datetime.now(KST) + timedelta(days=args.days)
     deadline = datetime(d.year, d.month, d.day, 23, 59, 0, tzinfo=KST)
 
-    # 원본을 지운 달은 지난번 manifest 에서 그대로 이어받는다.
-    # 그러지 않으면 아카이브에서 그 달이 통째로 사라진다.
-    kept = {}
-    if MANIFEST.exists():
-        try:
-            old = json.loads(MANIFEST.read_text(encoding="utf-8"))
-            for m in old.get("months", []):
-                if m["id"] not in month_ids and (OUT_DIR / m["id"]).exists():
-                    kept[m["id"]] = m
-        except Exception:
-            pass
-
     months = []
+    previous = {}
+    if MANIFEST.exists():
+        old = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        previous = {m["id"]: m for m in old.get("months", [])}
+
+    # 먼저 투표할 달을 확인해 비어 있는 달을 게시하지 않도록 한다.
+    current = build_month(voting_month, hide_by=True)
+    if current[0] is None:
+        sys.exit(f"{voting_month}: {current[2]}")
+
     print()
     for mid in reversed(month_ids):          # 최신 달이 앞으로
-        data, n, note, roster = build_month(mid, hide_by=(mid == voting_month))
+        data, n, note, roster = current if mid == voting_month else build_month(mid)
         if data is None:
             print(f"  {mid}  건너뜀 — {note}")
             continue
+        # 아카이브를 다시 생성해도 기존 작품 순서를 보존하고 새 작품을 뒤에 둔다.
+        previous_order = {
+            category["key"]: {photo["id"]: i for i, photo in enumerate(category["photos"])}
+            for category in previous.get(mid, {}).get("categories", [])
+        }
+        for category in data["categories"]:
+            order = previous_order.get(category["key"], {})
+            category["photos"].sort(key=lambda photo: order.get(photo["id"], len(order)))
         months.append(data)
         cats = "  ".join(f"{c['label']} {len(c['photos'])}" for c in data["categories"])
         mark = "  ← 이번 투표" if mid == voting_month else ""
@@ -429,12 +439,29 @@ def main():
             print(f"           {note}")
         write_roster(mid, roster)
 
-    for mid, m in kept.items():
-        months.append(m)
-        print(f"  {mid}  원본 없음 — 지난 기록 유지 (총 {m['count']}점)")
+    rebuilt = {m["id"] for m in months}
+    for mid, m in previous.items():
+        if mid not in rebuilt and (OUT_DIR / mid).exists():
+            months.append(m)
+            print(f"  {mid}  새로 처리한 원본 없음 — 지난 기록 유지 (총 {m['count']}점)")
     months.sort(key=lambda m: m["id"], reverse=True)
 
     baked = bake_awards(months)
+    # 시트 조회가 실패해도 일치하는 사진 ID의 기존 수상 표시를 보존한다.
+    for month in months:
+        old_categories = previous.get(month["id"], {}).get("categories", [])
+        awarded = {
+            (category["key"], photo["id"])
+            for category in old_categories
+            for photo in category["photos"]
+            if photo.get("award")
+        }
+        for category in month["categories"]:
+            if any(photo.get("award") for photo in category["photos"]):
+                continue
+            for photo in category["photos"]:
+                if (category["key"], photo["id"]) in awarded:
+                    photo["award"] = True
     if baked:
         print(f"\n  하루 넘게 지난 수상작 {baked}건을 manifest.json 에 고정함")
 
