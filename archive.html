@@ -40,11 +40,11 @@ a{color:inherit}
 .months{display:grid;gap:44px 26px;margin-top:34px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 @media (max-width:640px){.months{grid-template-columns:1fr 1fr;gap:32px 16px}}
 .month{display:block;text-decoration:none;text-align:center}
-.month__img{aspect-ratio:4/5;overflow:hidden;background:#e9e6e2}
+.month__img{display:block;aspect-ratio:4/5;overflow:hidden;background:#e9e6e2}
 .month__img img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
 .month:hover .month__img img{transform:scale(1.04)}
-.month__n{display:block;margin-top:16px;font-size:20px;font-weight:500;letter-spacing:-.025em}
-.month__c{display:block;margin-top:2px;font-size:13px;font-weight:600;letter-spacing:.09em;color:var(--muted);font-variant-numeric:tabular-nums}
+.month__n{display:block;margin-top:8px;font-size:20px;font-weight:500;line-height:1.35;letter-spacing:-.025em}
+.month__c{display:block;margin-top:3px;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.09em;color:var(--muted);font-variant-numeric:tabular-nums}
 
 .prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ink);z-index:80;transition:width .1s linear}
 .cat__head{text-align:center;padding:110px 0 0;position:relative}
@@ -58,11 +58,10 @@ a{color:inherit}
 @media (min-width:760px){.grid{columns:3;column-gap:22px}}
 .cellwrap{position:relative;margin:0 0 34px;break-inside:avoid}
 .cell{display:block;width:100%;padding:0;text-align:center}
-.cell__img{overflow:hidden;background:#e9e6e2}
+.cell__img{display:block;position:relative;overflow:hidden;background:#e9e6e2}
 .cell__img img{width:100%;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
 .cell:hover .cell__img img{transform:scale(1.04)}
 .cell__cap{display:block;margin-top:14px;font-size:17px;font-weight:500;letter-spacing:-.02em;line-height:1.5}
-.cell__by{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.06em}
 .crown{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;color:var(--ink);
   background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -73,7 +72,8 @@ a{color:inherit}
 .award{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);
   border-radius:999px;padding:1px 9px;margin-left:7px;vertical-align:1px}
 .award[hidden]{display:none}
-.cellwrap.is-award .cell__img{outline:3px solid #d9a12a;outline-offset:3px;border-radius:2px}
+.cellwrap.is-award .cell__img::after{content:"";position:absolute;inset:0;
+  border:3px solid #d9a12a;border-radius:2px;pointer-events:none}
 
 .viewer{position:fixed;inset:0;z-index:60;background:#131110;display:flex;flex-direction:column;
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -87,7 +87,6 @@ a{color:inherit}
 .viewer__stage img{max-width:100%;max-height:100%;object-fit:contain;width:auto}
 .viewer__foot{text-align:center;padding:22px 24px 30px;color:#f4f2ef}
 .vtitle{font-size:19px;font-weight:500;letter-spacing:-.02em}
-.vby{font-size:13px;font-weight:600;letter-spacing:.07em;color:rgba(244,242,239,.55);margin-top:5px}
 
 .notice{min-height:60svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px}
 .notice h2{font-size:clamp(30px,7vw,46px);font-weight:200;letter-spacing:-.045em}
@@ -160,9 +159,17 @@ function renderIndex(){
   shell(body, '지난 사진', `${DATA.months.length}개월 ${total}점`, true);
 }
 
+function monthCover(month){
+  const photos = month.categories.flatMap(category => category.photos);
+  const winners = photos.filter(photo => photo.award);
+  const candidates = winners.length ? winners : photos;
+  // Pick the image that needs the least cropping to fill the 4:5 tile.
+  const crop = photo => Math.abs(Math.log((photo.w / photo.h) / (4 / 5)));
+  return candidates.reduce((best, photo) => !best || crop(photo) < crop(best) ? photo : best, null);
+}
+
 function tile(m){
-  const all = m.categories.flatMap(c=>c.photos);
-  const cover = all[Math.floor(all.length/2)] || all[0];
+  const cover = monthCover(m);
   return `<a class="month" href="#${m.id}">
     <span class="month__img">${cover?`<img src="${cover.thumb}" alt="" loading="lazy">`:''}</span>
     <span class="month__n">${m.month}월</span>
@@ -266,8 +273,7 @@ function cell(p, cat){
   return `<div class="cellwrap" id="cw-${p.id}">
     <button class="cell" data-id="${p.id}">
       <span class="cell__img"><img src="${p.thumb}" alt="${esc(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></span>
-      <span class="cell__cap">${esc(p.title)}<span class="award" id="aw-${p.id}" hidden>수상</span>
-        ${p.by?`<br><span class="cell__by">${esc(p.by)}</span>`:''}</span>
+      <span class="cell__cap">${esc(p.title)}<span class="award" id="aw-${p.id}" hidden>수상</span></span>
     </button>
     <button class="crown" id="cr-${p.id}" hidden data-crown="${p.id}"
       data-cat="${esc(cat)}" data-title="${esc(p.title)}" aria-label="${esc(p.title)} 수상작으로 지정">
@@ -284,7 +290,6 @@ function showViewer(){
   const p = flat[pos], v = document.getElementById('viewer');
   const im = v.querySelector('#vimg'); im.src = p.src; im.alt = p.title;
   v.querySelector('#vtitle').innerHTML = esc(p.title) + (p.award?'<span class="award">수상</span>':'');
-  v.querySelector('#vby').textContent = p.by || '';
   v.querySelector('#vprev').disabled = pos===0;
   v.querySelector('#vnext').disabled = pos===flat.length-1;
   v.hidden = false; document.body.style.overflow='hidden'; v.querySelector('#vx').focus();
@@ -313,7 +318,7 @@ function shell(body, title, sub, isIndex){
         <button id="vx" aria-label="닫기">&times;</button>
       </div>
       <div class="viewer__stage"><img id="vimg" alt=""></div>
-      <div class="viewer__foot"><div class="vtitle" id="vtitle"></div><div class="vby" id="vby"></div></div>
+      <div class="viewer__foot"><div class="vtitle" id="vtitle"></div></div>
     </div>
 
     <div class="pw" id="pw" hidden role="dialog" aria-modal="true" aria-labelledby="pwh">

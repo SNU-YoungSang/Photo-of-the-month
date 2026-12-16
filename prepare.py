@@ -18,7 +18,7 @@
 
 파일 이름 규칙
   제목.jpg                     → 제목만
-  제목__촬영자.jpg             → 밑줄 두 개로 촬영자 구분 (아카이브에만 표시)
+  제목__촬영자.jpg             → 밑줄 두 개로 촬영자 구분 (로컬 명단에만 기록)
   수상_제목.jpg                → 아카이브에서 수상작으로 표시
 
 사용법
@@ -156,7 +156,7 @@ def resize_one(src, dst, max_side, quality, sharpen=True):
         return im.size
 
 
-def build_month(month_id, hide_by=False):
+def build_month(month_id):
     month_src = SRC_DIR / month_id
     entries = [p for p in month_src.iterdir() if not p.name.startswith(".")]
     dirs = {norm(p.name).lower(): p for p in entries if p.is_dir()}
@@ -195,10 +195,9 @@ def build_month(month_id, hide_by=False):
             title, photographer, award = parse_filename(src.stem)
             # 파일 이름에서 고정 번호를 뽑는다. 나중에 사진을 추가해도
             # 기존 사진의 번호가 밀리지 않아 이미 받은 표가 어긋나지 않는다.
-            pid = ID_OVERRIDES.get((month_id, f"{key}-" + hashlib.sha1(norm(src.name).encode("utf-8")).hexdigest()[:6]))
-            if not pid:
-                tag = hashlib.sha1(norm(src.name).encode("utf-8")).hexdigest()[:6]
-                pid = f"{key}-{tag}"
+            tag = hashlib.sha1(norm(src.name).encode("utf-8")).hexdigest()[:6]
+            default_id = f"{key}-{tag}"
+            pid = ID_OVERRIDES.get((month_id, default_id), default_id)
             big = OUT_DIR / month_id / f"{pid}.jpg"
             small = OUT_DIR / month_id / "thumbs" / f"{pid}.jpg"
 
@@ -219,9 +218,6 @@ def build_month(month_id, hide_by=False):
                 "w": w,
                 "h": h,
             }
-            # 투표가 열려 있는 달에는 촬영자를 공개 파일에 넣지 않는다
-            if photographer and not hide_by:
-                entry["by"] = photographer
             if award:
                 entry["award"] = True
             photos.append(entry)
@@ -413,7 +409,7 @@ def main():
         previous = {m["id"]: m for m in old.get("months", [])}
 
     # 먼저 투표할 달을 확인해 비어 있는 달을 게시하지 않도록 한다.
-    current = build_month(voting_month, hide_by=True)
+    current = build_month(voting_month)
     if current[0] is None:
         sys.exit(f"{voting_month}: {current[2]}")
 
@@ -442,6 +438,9 @@ def main():
     rebuilt = {m["id"] for m in months}
     for mid, m in previous.items():
         if mid not in rebuilt and (OUT_DIR / mid).exists():
+            for category in m["categories"]:
+                for photo in category["photos"]:
+                    photo.pop("by", None)
             months.append(m)
             print(f"  {mid}  새로 처리한 원본 없음 — 지난 기록 유지 (총 {m['count']}점)")
     months.sort(key=lambda m: m["id"], reverse=True)
