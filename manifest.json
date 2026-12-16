@@ -92,7 +92,8 @@
               "src": "photos/2026-11/film-772e0a.jpg",
               "thumb": "photos/2026-11/thumbs/film-772e0a.jpg",
               "w": 2200,
-              "h": 2167
+              "h": 2167,
+              "award": true
             },
             {
               "id": "film-9bd394",
@@ -202,7 +203,8 @@
               "src": "photos/2026-11/digital-278947.jpg",
               "thumb": "photos/2026-11/thumbs/digital-278947.jpg",
               "w": 1612,
-              "h": 2200
+              "h": 2200,
+              "award": true
             },
             {
               "id": "digital-454aa1",
@@ -352,7 +354,8 @@
               "src": "photos/2026-11/phone-c08e56.jpg",
               "thumb": "photos/2026-11/thumbs/phone-c08e56.jpg",
               "w": 1650,
-              "h": 2200
+              "h": 2200,
+              "award": true
             },
             {
               "id": "phone-071a2c",

@@ -121,7 +121,7 @@ a{color:inherit}
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbzeSn2qpv9XvFTU1wNYbRlcFHllgZUT-Vj0yg0jA42lCg6ykUr3O5biasu3gcRnOX7G/exec";
 
 const CLUB = "서울대학교 중앙사진동아리 영상";
-let DATA=null, flat=[], pos=0, awards=[], current=null, pending=null;
+let DATA=null, flat=[], pos=0, awards=[], current=null, pending=null, awardsRequest=null;
 
 boot();
 window.addEventListener('hashchange', route);
@@ -136,6 +136,7 @@ async function boot(){
   const open = Date.now() <= new Date(DATA.voting.deadline).getTime();
   DATA.months = DATA.months.filter(m => !(open && m.id === DATA.voting.month));
   route();
+  if(DATA.months.some(month => !allBaked(month))) loadAwards();
 }
 
 function route(){
@@ -161,7 +162,10 @@ function renderIndex(){
 
 function monthCover(month){
   const photos = month.categories.flatMap(category => category.photos);
-  const winners = photos.filter(photo => photo.award);
+  const winners = month.categories.flatMap(category => {
+    const id = winnerOf(month.id, category);
+    return category.photos.filter(photo => photo.id === id);
+  });
   const candidates = winners.length ? winners : photos;
   // Pick the image that needs the least cropping to fill the 4:5 tile.
   const crop = photo => Math.abs(Math.log((photo.w / photo.h) / (4 / 5)));
@@ -200,17 +204,29 @@ function allBaked(m){
   return m.categories.every(c => c.photos.length === 0 || c.photos.some(p => p.award));
 }
 
-async function loadAwards(){
+function loadAwards(){
   if(!configured()) return;
-  try{
-    const j = await (await fetch(ENDPOINT + '?awards=1')).json();
-    if(j && j.ok && Array.isArray(j.awards)){ awards = j.awards; paintCrowns(); }
-  }catch(e){ /* 못 읽으면 파일 이름 기준 표시만 남는다 */ }
+  if(awardsRequest) return awardsRequest;
+  awardsRequest = (async () => {
+    try{
+      const j = await (await fetch(ENDPOINT + '?awards=1')).json();
+      if(!j || !j.ok || !Array.isArray(j.awards)) return;
+      awards = j.awards;
+      if(current) paintCrowns();
+      else document.querySelectorAll('.month').forEach(tile => {
+        const month = DATA.months.find(m => '#' + m.id === tile.hash);
+        const cover = month && monthCover(month);
+        const img = tile.querySelector('.month__img img');
+        if(cover && img && img.getAttribute('src') !== cover.thumb) img.src = cover.thumb;
+      });
+    }catch(e){ /* manifest에 저장된 수상 표시를 사용한다 */ }
+  })();
+  return awardsRequest;
 }
 
-function winnerOf(cat){
-  const rec = awards.find(a => a.month === current.id && a.category === cat.label);
-  if(rec) return rec.id;
+function winnerOf(monthId, cat){
+  const rec = awards.find(a => a.month === monthId && a.category === cat.label);
+  if(rec && cat.photos.some(p => p.id === rec.id)) return rec.id;
   const flagged = cat.photos.find(p => p.award);
   return flagged ? flagged.id : null;
 }
@@ -218,7 +234,7 @@ function winnerOf(cat){
 function paintCrowns(){
   if(!current) return;
   current.categories.forEach(cat => {
-    const win = winnerOf(cat);
+    const win = winnerOf(current.id, cat);
     cat.photos.forEach(p => {
       const cr = document.getElementById('cr-' + p.id);
       const aw = document.getElementById('aw-' + p.id);
